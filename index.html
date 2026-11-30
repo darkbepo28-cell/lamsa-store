@@ -380,19 +380,38 @@
       border-color: #D7CBB9;
     }
 
-    /* Chic Brand Fabric Tile */
-    .product-tile {
+    /* Product Media + Brand Fallback Tile */
+    .product-media {
       position: relative;
-      height: 230px;
+      height: 270px;
+      overflow: hidden;
+      cursor: pointer;
+      border-bottom: 1px solid var(--border);
+      background-color: #F2ECE3;
+    }
+
+    .product-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .product-card:hover .product-media img {
+      transform: scale(1.04);
+    }
+
+    .product-fallback {
+      width: 100%;
+      height: 100%;
       padding: 20px;
-      display: flex;
+      display: none;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      cursor: pointer;
-      border-bottom: 1px solid var(--border);
-      transition: background-color 0.25s ease, color 0.25s ease;
       background-image: repeating-linear-gradient(
         45deg,
         rgba(255, 255, 255, 0.04) 0px,
@@ -402,17 +421,45 @@
       );
     }
 
+    .product-media.img-failed img {
+      display: none;
+    }
+
+    .product-media.img-failed .product-fallback {
+      display: flex;
+    }
+
     .tile-badge {
       position: absolute;
-      top: 14px;
-      right: 14px;
+      top: 12px;
+      right: 12px;
+      z-index: 2;
       font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background-color: rgba(255, 255, 255, 0.92);
+      color: #1F1D1B;
+      border: 1px solid rgba(31, 29, 27, 0.1);
+      backdrop-filter: blur(4px);
+    }
+
+    .color-pill-overlay {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
       font-weight: 600;
       padding: 4px 10px;
       border-radius: 999px;
-      background-color: rgba(255, 255, 255, 0.85);
+      background-color: rgba(255, 255, 255, 0.92);
       color: #1F1D1B;
-      border: 1px solid rgba(31, 29, 27, 0.1);
+      border: 1px solid rgba(31, 29, 27, 0.12);
+      backdrop-filter: blur(4px);
     }
 
     .tile-brand {
@@ -429,12 +476,6 @@
       font-weight: 700;
       line-height: 1.4;
       max-width: 220px;
-    }
-
-    .tile-fabric {
-      margin-top: 8px;
-      font-size: 0.8rem;
-      opacity: 0.8;
     }
 
     .product-body {
@@ -489,13 +530,13 @@
       width: 22px;
       height: 22px;
       border-radius: 50%;
-      border: 1.5px solid rgba(31, 29, 27, 0.25);
+      border: 1.5px solid rgba(31, 29, 27, 0.3);
       position: relative;
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     .swatch-dot.active {
-      transform: scale(1.15);
+      transform: scale(1.16);
       box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px var(--text-primary);
     }
 
@@ -570,7 +611,7 @@
       left: 50%;
       transform: translate(-50%, -46%) scale(0.97);
       width: calc(100% - 28px);
-      max-width: 760px;
+      max-width: 780px;
       max-height: 90vh;
       overflow-y: auto;
       background-color: var(--bg-card);
@@ -596,7 +637,7 @@
       width: 36px;
       height: 36px;
       border-radius: 50%;
-      background-color: rgba(255, 255, 255, 0.9);
+      background-color: rgba(255, 255, 255, 0.92);
       border: 1px solid var(--border);
       display: inline-flex;
       align-items: center;
@@ -611,14 +652,34 @@
     }
 
     .modal-visual {
-      min-height: 250px;
-      padding: 28px;
+      position: relative;
+      min-height: 290px;
+      background-color: #F2ECE3;
+      overflow: hidden;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      text-align: center;
-      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .modal-visual img {
+      width: 100%;
+      height: 100%;
+      min-height: 290px;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .modal-visual.img-failed img {
+      display: none;
+    }
+
+    .modal-visual .product-fallback {
+      min-height: 290px;
+    }
+
+    .modal-visual.img-failed .product-fallback {
+      display: flex;
     }
 
     .modal-content {
@@ -689,7 +750,7 @@
     .color-chip.active {
       border-color: var(--text-primary);
       background-color: var(--bg-soft);
-      box-shadow: 0 2px 8px rgba(31, 29, 27, 0.08);
+      box-shadow: 0 2px 8px rgba(31, 29, 27, 0.1);
     }
 
     .color-chip-circle {
@@ -779,19 +840,26 @@
       border: 1px solid var(--border);
     }
 
-    .cart-item-swatch {
-      width: 64px;
-      height: 72px;
+    .cart-item-thumb {
+      width: 66px;
+      height: 76px;
       border-radius: var(--radius-sm);
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1px solid rgba(0, 0, 0, 0.1);
       display: flex;
       align-items: center;
       justify-content: center;
       text-align: center;
       font-size: 0.72rem;
       font-weight: 700;
-      padding: 6px;
-      flex-shrink: 0;
-      border: 1px solid rgba(0, 0, 0, 0.12);
+    }
+
+    .cart-item-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .cart-item-info {
@@ -1293,6 +1361,7 @@
         price: 350,
         sizes: ["S", "M", "L", "XL"],
         colors: ["أبيض", "أسود", "بيج"],
+        image: "https://images.riverisland.com/image/upload/t_ProductImagePortraitMedium/f_auto/q_auto/371587_main",
         description: "تيشيرت بقصّة أوفر سايز مريحة مصنوع من القطن المصري الناعم، مناسب للجامعة والخروجات اليومية طوال السنة."
       },
       {
@@ -1302,6 +1371,7 @@
         price: 750,
         sizes: ["M", "L", "XL"],
         colors: ["رمادي", "كحلي"],
+        image: "https://i5.walmartimages.com/asr/d5d50b5b-9dd8-4c99-8539-d1d93263e8f4.9ce56f00aca5b5c80a487357c32408ca.jpeg?odnHeight=768&odnWidth=768&odnBg=FFFFFF",
         description: "هودي شتوي دافئ بخامة قطنية تقيلة وملمس ناعم من الداخل، بقصّة عصرية واسعة تناسب أجواء الشتاء."
       },
       {
@@ -1311,6 +1381,7 @@
         price: 550,
         sizes: ["S", "M", "L"],
         colors: [],
+        image: "https://www.lapetiteetoile.com/cdn/shop/files/PALAVA-BEIGE-pantalon_P1.jpg?v=1772797643&width=1200",
         description: "بنطلون وايد ليج بقصّة مريحة وانسيابية من القطن المصري، سهل التنسيق مع التيشيرتات والهوديز."
       },
       {
@@ -1320,6 +1391,7 @@
         price: 600,
         sizes: ["M", "L"],
         colors: [],
+        image: "https://xcdn.next.co.uk/Common/Items/Default/Default/ItemImages/3_4Ratio/SearchINT/Lge/H44231.jpg?im=Resize,width=600",
         description: "طقم بيتي قطني ناعم ومريح للبيت بلمسة هادية وخامة قطن مصري تسمح بالتهوية."
       },
       {
@@ -1329,6 +1401,7 @@
         price: 200,
         sizes: [],
         colors: [],
+        image: "https://images.pexels.com/photos/35685400/pexels-photo-35685400/free-photo-of-minimalist-canvas-and-leather-tote-bag-in-natural-light.jpeg?auto=compress&w=900&dpr=1",
         description: "شنطة قماش توت باج عملية وخفيفة من القطن المتين، مناسبة للجامعة والمشاوير اليومية."
       }
     ];
@@ -1410,6 +1483,7 @@
       grid.innerHTML = list.map(product => {
         const selectedColor = cardSelectedColors[product.id] || null;
         const tileStyle = getTileStyle(selectedColor);
+        const dotColor = selectedColor && COLOR_STYLES[selectedColor] ? COLOR_STYLES[selectedColor].dot : "#EBE2D5";
 
         const swatchesHtml = product.colors.length > 0
           ? `<div class="swatches-row">
@@ -1420,7 +1494,7 @@
                   style="background-color:${cStyle.dot};"
                   onclick="selectCardColor(event, '${product.id}', '${c}')"></button>`;
               }).join("")}
-              <span style="font-size:0.78rem; color:var(--text-secondary); margin-right:4px;">${selectedColor}</span>
+              <span style="font-size:0.8rem; font-weight:600; color:var(--text-primary); margin-right:4px;">${selectedColor}</span>
             </div>`
           : `<span class="sizes-hint">قطن مصري</span>`;
 
@@ -1428,15 +1502,25 @@
           ? `<span class="sizes-hint">${product.sizes.join(" / ")}</span>`
           : `<span class="sizes-hint">مقاس واحد</span>`;
 
+        const colorPillHtml = selectedColor
+          ? `<span class="color-pill-overlay">
+              <span style="width:11px; height:11px; border-radius:50%; background:${dotColor}; border:1px solid rgba(0,0,0,0.3); display:inline-block;"></span>
+              <span>${selectedColor}</span>
+            </span>`
+          : "";
+
         return `
           <article class="product-card">
-            <div class="product-tile"
-                 style="background-color:${tileStyle.bg}; color:${tileStyle.text};"
-                 onclick="openProductModal('${product.id}')">
+            <div class="product-media" onclick="openProductModal('${product.id}')">
               <span class="tile-badge">${product.category}</span>
-              <span class="tile-brand">LAMSA</span>
-              <h3 class="tile-name">${product.name}</h3>
-              <span class="tile-fabric">${selectedColor ? "اللون: " + selectedColor : "قطن مصري 100%"}</span>
+              ${colorPillHtml}
+              <img src="${product.image}" alt="${product.name}" loading="lazy"
+                   onerror="this.parentElement.classList.add('img-failed')" />
+              <div class="product-fallback" style="background-color:${tileStyle.bg}; color:${tileStyle.text};">
+                <span class="tile-brand">LAMSA</span>
+                <h3 class="tile-name">${product.name}</h3>
+                <span style="margin-top:8px; font-size:0.8rem; opacity:0.82;">${selectedColor ? "اللون: " + selectedColor : "قطن مصري 100%"}</span>
+              </div>
             </div>
 
             <div class="product-body">
@@ -1511,6 +1595,7 @@
       if (!product) return;
 
       const tileStyle = getTileStyle(modalState.color);
+      const dotColor = modalState.color && COLOR_STYLES[modalState.color] ? COLOR_STYLES[modalState.color].dot : "#EBE2D5";
 
       const sizesBlock = product.sizes.length > 0 ? `
         <div class="option-group">
@@ -1540,12 +1625,24 @@
         </div>
       ` : "";
 
+      const modalColorBadge = modalState.color ? `
+        <span class="color-pill-overlay">
+          <span style="width:12px; height:12px; border-radius:50%; background:${dotColor}; border:1px solid rgba(0,0,0,0.3); display:inline-block;"></span>
+          <span>اللون المختار: ${modalState.color}</span>
+        </span>
+      ` : "";
+
       document.getElementById("modalBody").innerHTML = `
         <div class="modal-grid">
-          <div class="modal-visual" style="background-color:${tileStyle.bg}; color:${tileStyle.text};">
-            <span class="tile-brand">LAMSA EGYPT</span>
-            <div style="font-size:1.55rem; font-weight:700; margin:6px 0;">${product.name}</div>
-            <div style="font-size:0.86rem; opacity:0.82;">${modalState.color ? "اللون المختار: " + modalState.color : "قطن مصري 100%"}</div>
+          <div class="modal-visual">
+            ${modalColorBadge}
+            <img src="${product.image}" alt="${product.name}"
+                 onerror="this.parentElement.classList.add('img-failed')" />
+            <div class="product-fallback" style="background-color:${tileStyle.bg}; color:${tileStyle.text};">
+              <span class="tile-brand">LAMSA EGYPT</span>
+              <div style="font-size:1.45rem; font-weight:700; margin:6px 0;">${product.name}</div>
+              <div style="font-size:0.86rem; opacity:0.82;">${modalState.color ? "اللون المختار: " + modalState.color : "قطن مصري 100%"}</div>
+            </div>
           </div>
 
           <div class="modal-content">
@@ -1592,6 +1689,7 @@
           productId: product.id,
           name: product.name,
           price: product.price,
+          image: product.image,
           size: size || null,
           color: color || null,
           qty
@@ -1665,8 +1763,8 @@
         const variants = [item.color, item.size ? `مقاس ${item.size}` : null].filter(Boolean).join(" • ") || "قطن مصري";
         return `
           <div class="cart-item">
-            <div class="cart-item-swatch" style="background-color:${swatchStyle.bg}; color:${swatchStyle.text};">
-              ${item.name.split(" ").slice(0, 2).join(" ")}
+            <div class="cart-item-thumb" style="background-color:${swatchStyle.bg}; color:${swatchStyle.text};">
+              ${item.image ? `<img src="${item.image}" alt="${item.name}" onerror="this.style.display='none'" />` : item.name.split(" ").slice(0, 2).join(" ")}
             </div>
             <div class="cart-item-info">
               <div class="cart-item-title">${item.name}</div>
