@@ -1,0 +1,1637 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لمسة | Lamsa — لبس كاجوال للبنات من القطن المصري</title>
+
+  <!-- Google Font: IBM Plex Sans Arabic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FAF7F2',
+            oat: '#F2ECE3',
+            oatBorder: '#E4DBD0',
+            espresso: '#26201D',
+            taupe: '#6D645E',
+            terracotta: '#B86B5B',
+            terracottaHover: '#A35A4B',
+            sage: '#6E7B64',
+            sageTint: '#EBF0E8',
+          },
+          fontFamily: {
+            sans: ['"IBM Plex Sans Arabic"', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 12px 32px -12px rgba(38, 32, 29, 0.08)',
+            card: '0 4px 20px -4px rgba(38, 32, 29, 0.05)',
+            drawer: '-16px 0 48px rgba(38, 32, 29, 0.14)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+      background-color: #FAF7F2;
+      color: #26201D;
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+    }
+
+    /* Subtle cotton weave texture for styled product fabric cards */
+    .cotton-weave-bg {
+      background-image:
+        linear-gradient(45deg, rgba(255, 255, 255, 0.24) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(255, 255, 255, 0.24) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(38, 32, 29, 0.03) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(38, 32, 29, 0.03) 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+    }
+
+    .fade-in-up {
+      animation: fadeInUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF7F2;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D7CEC2;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #B86B5B;
+    }
+  </style>
+</head>
+<body class="bg-ivory text-espresso antialiased selection:bg-terracotta/20 selection:text-espresso min-h-screen flex flex-col">
+
+  <!-- 1. Top Announcement Bar -->
+  <div class="bg-espresso text-ivory text-xs sm:text-sm py-2.5 px-4 text-center">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1">
+      <span class="font-semibold text-oat">أي قطعتين عليهم خصم 10%</span>
+      <span class="text-taupe">—</span>
+      <span class="text-ivory/90">شحن من المنصورة لكل محافظات مصر</span>
+    </div>
+  </div>
+
+  <!-- 2. Sticky Header -->
+  <header class="sticky top-0 z-40 bg-ivory/95 backdrop-blur-md border-b border-oatBorder">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-4">
+      
+      <!-- Custom Minimal SVG Logo -->
+      <a href="#top" onclick="navigateToStore()" class="flex items-center gap-3 group focus:outline-none">
+        <div class="w-10 h-10 rounded-2xl bg-oat border border-oatBorder flex items-center justify-center text-terracotta group-hover:bg-terracotta group-hover:text-ivory transition-colors duration-300">
+          <!-- Delicate cotton leaf & thread motif SVG -->
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3C7.8 7.2 6.2 11.4 6.2 14.5a5.8 5.8 0 0 0 11.6 0c0-3.1-1.6-7.3-5.8-11.5Z" />
+            <path d="M12 8.5v12.5" />
+            <path d="M9.2 14c1.6 1.1 4 1.1 5.6 0" />
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-bold text-xl sm:text-2xl leading-none tracking-tight text-espresso">لمسة</span>
+          <span class="text-[10px] tracking-[0.24em] uppercase text-taupe font-medium mt-1">LAMSA</span>
+        </div>
+      </a>
+
+      <!-- Category Quick Links (Desktop) -->
+      <nav aria-label="الأقسام الرئيسية" class="hidden md:flex items-center gap-6 text-sm font-medium text-taupe">
+        <button type="button" onclick="jumpToCategory('الكل')" class="hover:text-espresso transition-colors">الكل</button>
+        <button type="button" onclick="jumpToCategory('تيشيرتات')" class="hover:text-espresso transition-colors">تيشيرتات</button>
+        <button type="button" onclick="jumpToCategory('هوديز')" class="hover:text-espresso transition-colors">هوديز</button>
+        <button type="button" onclick="jumpToCategory('بناطيل')" class="hover:text-espresso transition-colors">بناطيل</button>
+        <button type="button" onclick="jumpToCategory('أطقم بيتي')" class="hover:text-espresso transition-colors">أطقم بيتي</button>
+        <button type="button" onclick="jumpToCategory('إكسسوارات')" class="hover:text-espresso transition-colors">إكسسوارات</button>
+      </nav>
+
+      <!-- Cart Trigger Button with Live Badge -->
+      <button
+        type="button"
+        onclick="toggleCartDrawer(true)"
+        aria-label="سلة التسوق"
+        class="relative inline-flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-oat hover:bg-oatBorder/70 text-espresso border border-oatBorder transition-all active:scale-95"
+      >
+        <svg class="w-5 h-5 text-espresso" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 7h12l1 12H5L6 7Z" />
+          <path d="M9 7V6a3 3 0 0 1 6 0v1" />
+        </svg>
+        <span class="text-sm font-semibold hidden sm:inline">السلة</span>
+        <span
+          id="header-cart-badge"
+          class="min-w-[22px] h-[22px] px-1.5 rounded-full bg-terracotta text-ivory text-xs font-bold flex items-center justify-center"
+        >
+          0
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="top" class="flex-1">
+
+    <!-- ==================== VIEW 1: STOREFRONT ==================== -->
+    <div id="view-store">
+
+      <!-- 3. Hero Section -->
+      <section class="border-b border-oatBorder">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-20">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            
+            <!-- Editorial Brand Copy -->
+            <div class="lg:col-span-7 space-y-6 text-right">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-oat border border-oatBorder text-xs sm:text-sm font-medium text-taupe">
+                <span class="w-2 h-2 rounded-full bg-terracotta"></span>
+                <span>لبس كاجوال للبنات • قطن مصري 100%</span>
+              </div>
+
+              <h1 class="font-bold text-3xl sm:text-5xl lg:text-[52px] text-espresso leading-[1.24] tracking-tight">
+                راحة القطن المصري،
+                <span class="block text-terracotta mt-1.5">بلمسة هادية تناسب يومك.</span>
+              </h1>
+
+              <p class="text-base sm:text-lg text-taupe max-w-xl leading-relaxed">
+                قطع كاجوال عملية وناعمة للبنات مصممة بعناية من أجود خامات القطن المصري في المنصورة، مع توصيل سريع لكل محافظات مصر.
+              </p>
+
+              <div class="pt-2 flex flex-wrap items-center gap-3.5">
+                <a
+                  href="#catalog"
+                  class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-espresso hover:bg-terracotta text-ivory font-semibold text-base transition-colors duration-300 shadow-soft active:scale-95"
+                >
+                  <span>تسوّق دلوقتي</span>
+                  <svg class="w-4 h-4 rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" />
+                  </svg>
+                </a>
+
+                <div class="px-4 py-3.5 rounded-2xl bg-oat border border-oatBorder text-xs sm:text-sm text-espresso font-medium">
+                  عرض البراند: <span class="text-terracotta font-bold">أي قطعتين عليهم خصم 10%</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Editorial Brand Fabric Showcase Card -->
+            <div class="lg:col-span-5">
+              <div class="rounded-3xl bg-oat border border-oatBorder p-5 sm:p-7 shadow-soft">
+                <div class="aspect-[4/3] sm:aspect-square rounded-2xl bg-[#E8DFD3] cotton-weave-bg border border-espresso/10 p-6 flex flex-col justify-between relative">
+                  <!-- Decorative inner hairline frame -->
+                  <div class="absolute inset-3 rounded-xl border border-espresso/10 pointer-events-none"></div>
+
+                  <div class="flex items-center justify-between text-xs font-semibold text-taupe relative z-10">
+                    <span>LAMSA EGYPT</span>
+                    <span>المنصورة</span>
+                  </div>
+
+                  <div class="my-auto text-center space-y-2.5 py-4 relative z-10">
+                    <span class="inline-block text-[11px] tracking-[0.22em] uppercase text-terracotta font-bold">EGYPTIAN COTTON</span>
+                    <p class="font-bold text-4xl sm:text-5xl text-espresso">لمسة</p>
+                    <p class="text-sm text-taupe font-medium">كاجوال بناتي ناعم ومريح</p>
+                  </div>
+
+                  <div class="flex items-center justify-between pt-3 border-t border-espresso/10 text-xs font-medium text-espresso/80 relative z-10">
+                    <span>قطن مصري</span>
+                    <span>شحن لكل مصر</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 4 & 5. Categories, Filter Bar & Product Grid -->
+      <section id="catalog" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+        
+        <!-- Section Title & Count -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
+          <div>
+            <span class="text-xs font-bold text-terracotta tracking-wider uppercase">تشكيلة لمسة</span>
+            <h2 class="font-bold text-2xl sm:text-3xl text-espresso mt-1">اختاري قطعتك المفضلة</h2>
+          </div>
+          <p id="catalog-count" class="text-sm text-taupe font-medium">عرض 5 منتجات</p>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-7 border-b border-oatBorder">
+          
+          <!-- Category Pills -->
+          <div id="category-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+            <!-- Injected via JS -->
+          </div>
+
+          <!-- Size Filter & Price Sort -->
+          <div class="flex items-center gap-2.5 shrink-0">
+            <div class="relative">
+              <select
+                id="filter-size"
+                onchange="applyFilters()"
+                aria-label="تصفية حسب المقاس"
+                class="appearance-none bg-oat hover:bg-oatBorder/60 border border-oatBorder text-espresso text-xs sm:text-sm font-medium rounded-xl pr-3.5 pl-8 py-2.5 focus:outline-none focus:border-terracotta transition-colors cursor-pointer"
+              >
+                <option value="all">كل المقاسات</option>
+                <option value="S">مقاس S</option>
+                <option value="M">مقاس M</option>
+                <option value="L">مقاس L</option>
+                <option value="XL">مقاس XL</option>
+              </select>
+              <svg class="w-4 h-4 text-taupe pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </div>
+
+            <div class="relative">
+              <select
+                id="filter-sort"
+                onchange="applyFilters()"
+                aria-label="ترتيب حسب السعر"
+                class="appearance-none bg-oat hover:bg-oatBorder/60 border border-oatBorder text-espresso text-xs sm:text-sm font-medium rounded-xl pr-3.5 pl-8 py-2.5 focus:outline-none focus:border-terracotta transition-colors cursor-pointer"
+              >
+                <option value="default">الافتراضي</option>
+                <option value="price-asc">الأقل سعراً</option>
+                <option value="price-desc">الأعلى سعراً</option>
+              </select>
+              <svg class="w-4 h-4 text-taupe pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mt-8">
+          <!-- Product cards rendered via JS -->
+        </div>
+
+        <!-- Empty Filter Result -->
+        <div id="empty-filter-box" class="hidden text-center py-14 px-4 bg-oat/70 rounded-3xl border border-oatBorder mt-8 space-y-3">
+          <p class="font-bold text-lg text-espresso">لا توجد منتجات مطابقة للاختيار الحالي</p>
+          <p class="text-sm text-taupe">جربي تغيير القسم أو المقاس لعرض باقي التشكيلة.</p>
+          <button
+            type="button"
+            onclick="resetAllFilters()"
+            class="mt-2 px-5 py-2.5 rounded-xl bg-espresso text-ivory text-sm font-medium hover:bg-terracotta transition-colors"
+          >
+            عرض كل المنتجات
+          </button>
+        </div>
+      </section>
+
+      <!-- Brand Info Strip -->
+      <section class="max-w-6xl mx-auto px-4 sm:px-6 pb-16">
+        <div class="rounded-3xl bg-oat border border-oatBorder p-6 sm:p-9">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 text-right">
+            <div class="space-y-2">
+              <div class="w-10 h-10 rounded-xl bg-ivory border border-oatBorder flex items-center justify-center text-terracotta">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3C7.8 7.2 6.2 11.4 6.2 14.5a5.8 5.8 0 0 0 11.6 0c0-3.1-1.6-7.3-5.8-11.5Z" />
+                </svg>
+              </div>
+              <h3 class="font-bold text-base sm:text-lg text-espresso">قطن مصري 100%</h3>
+              <p class="text-sm text-taupe leading-relaxed">خامات قطنية ناعمة ومريحة مصممة للاستخدام اليومي للبنات.</p>
+            </div>
+
+            <div class="space-y-2">
+              <div class="w-10 h-10 rounded-xl bg-ivory border border-oatBorder flex items-center justify-center text-terracotta">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" />
+                  <line x1="7" y1="7" x2="7.01" y2="7" />
+                </svg>
+              </div>
+              <h3 class="font-bold text-base sm:text-lg text-espresso">خصم 10% على القطعتين</h3>
+              <p class="text-sm text-taupe leading-relaxed">أضيفي أي قطعتين أو أكثر للسلة وهيتطبق الخصم تلقائياً.</p>
+            </div>
+
+            <div class="space-y-2">
+              <div class="w-10 h-10 rounded-xl bg-ivory border border-oatBorder flex items-center justify-center text-terracotta">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="1" y="3" width="15" height="13" rx="2" />
+                  <polygon points="16 8 20 8 23 11 23 16 16 16 16 8" />
+                  <circle cx="5.5" cy="18.5" r="2.5" />
+                  <circle cx="18.5" cy="18.5" r="2.5" />
+                </svg>
+              </div>
+              <h3 class="font-bold text-base sm:text-lg text-espresso">شحن لكل مصر</h3>
+              <p class="text-sm text-taupe leading-relaxed">ننطلق من المنصورة ونوصّل لكل المحافظات. مصاريف الشحن بتتحدد مع تأكيد الطلب.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ==================== VIEW 2: CHECKOUT PAGE ==================== -->
+    <div id="view-checkout" class="hidden max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12 fade-in-up">
+      
+      <button
+        type="button"
+        onclick="navigateToStore()"
+        class="inline-flex items-center gap-2 text-sm font-semibold text-taupe hover:text-espresso mb-6 transition-colors"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14" />
+          <path d="m12 5 7 7-7 7" />
+        </svg>
+        <span>العودة للمتجر</span>
+      </button>
+
+      <h1 class="font-bold text-2xl sm:text-3xl text-espresso mb-8">إتمام الطلب</h1>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- Delivery Form -->
+        <form id="checkout-form" onsubmit="submitOrder(event)" class="lg:col-span-7 bg-white/85 rounded-3xl border border-oatBorder p-6 sm:p-8 space-y-5 shadow-card" novalidate>
+          <h2 class="font-bold text-lg text-espresso pb-3 border-b border-oatBorder">بيانات الشحن والتوصيل</h2>
+
+          <!-- Full Name -->
+          <div>
+            <label for="input-name" class="block text-sm font-semibold text-espresso mb-1.5">الاسم بالكامل <span class="text-terracotta">*</span></label>
+            <input
+              type="text"
+              id="input-name"
+              required
+              placeholder="اكتبي اسمك بالكامل"
+              class="w-full px-4 py-3 rounded-xl bg-ivory border border-oatBorder text-espresso placeholder:text-taupe/60 text-sm focus:outline-none focus:border-terracotta transition-colors"
+            />
+            <p id="error-name" class="hidden text-xs text-terracotta mt-1 font-medium">من فضلك اكتبي الاسم بالكامل (3 أحرف على الأقل).</p>
+          </div>
+
+          <!-- Egyptian Phone Number -->
+          <div>
+            <label for="input-phone" class="block text-sm font-semibold text-espresso mb-1.5">رقم التليفون <span class="text-terracotta">*</span></label>
+            <input
+              type="tel"
+              id="input-phone"
+              dir="ltr"
+              required
+              placeholder="01XXXXXXXXX"
+              class="w-full px-4 py-3 rounded-xl bg-ivory border border-oatBorder text-espresso text-right placeholder:text-taupe/60 text-sm focus:outline-none focus:border-terracotta transition-colors"
+            />
+            <p id="error-phone" class="hidden text-xs text-terracotta mt-1 font-medium">من فضلك أدخلي رقم موبايل مصري صحيح مكوّن من 11 رقم ويبدأ بـ 01.</p>
+          </div>
+
+          <!-- Governorate Dropdown -->
+          <div>
+            <label for="input-gov" class="block text-sm font-semibold text-espresso mb-1.5">المحافظة <span class="text-terracotta">*</span></label>
+            <div class="relative">
+              <select
+                id="input-gov"
+                required
+                class="w-full appearance-none px-4 py-3 rounded-xl bg-ivory border border-oatBorder text-espresso text-sm focus:outline-none focus:border-terracotta transition-colors"
+              >
+                <option value="">اختاري المحافظة</option>
+                <option value="الدقهلية (المنصورة)">الدقهلية (المنصورة)</option>
+                <option value="القاهرة">القاهرة</option>
+                <option value="الجيزة">الجيزة</option>
+                <option value="الإسكندرية">الإسكندرية</option>
+                <option value="الشرقية">الشرقية</option>
+                <option value="الغربية">الغربية</option>
+                <option value="دمياط">دمياط</option>
+                <option value="بورسعيد">بورسعيد</option>
+                <option value="الإسماعيلية">الإسماعيلية</option>
+                <option value="السويس">السويس</option>
+                <option value="كفر الشيخ">كفر الشيخ</option>
+                <option value="المنوفية">المنوفية</option>
+                <option value="القليوبية">القليوبية</option>
+                <option value="البحيرة">البحيرة</option>
+                <option value="الفيوم">الفيوم</option>
+                <option value="بني سويف">بني سويف</option>
+                <option value="المنيا">المنيا</option>
+                <option value="أسيوط">أسيوط</option>
+                <option value="سوهاج">سوهاج</option>
+                <option value="قنا">قنا</option>
+                <option value="الأقصر">الأقصر</option>
+                <option value="أسوان">أسوان</option>
+                <option value="البحر الأحمر">البحر الأحمر</option>
+                <option value="مطروح">مطروح</option>
+                <option value="شمال سيناء">شمال سيناء</option>
+                <option value="جنوب سيناء">جنوب سيناء</option>
+                <option value="الوادي الجديد">الوادي الجديد</option>
+              </select>
+              <svg class="w-4 h-4 text-taupe pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </div>
+            <p id="error-gov" class="hidden text-xs text-terracotta mt-1 font-medium">من فضلك اختاري المحافظة.</p>
+          </div>
+
+          <!-- Detailed Address -->
+          <div>
+            <label for="input-address" class="block text-sm font-semibold text-espresso mb-1.5">العنوان بالتفصيل <span class="text-terracotta">*</span></label>
+            <textarea
+              id="input-address"
+              rows="3"
+              required
+              placeholder="المدينة أو الحي، اسم الشارع، رقم العقار وعلامة مميزة"
+              class="w-full px-4 py-3 rounded-xl bg-ivory border border-oatBorder text-espresso placeholder:text-taupe/60 text-sm focus:outline-none focus:border-terracotta transition-colors resize-none"
+            ></textarea>
+            <p id="error-address" class="hidden text-xs text-terracotta mt-1 font-medium">من فضلك اكتبي العنوان بالتفصيل.</p>
+          </div>
+
+          <!-- Payment Method (Fixed Cash on Delivery) -->
+          <div class="pt-1">
+            <span class="block text-sm font-semibold text-espresso mb-2">طريقة الدفع</span>
+            <div class="flex items-center justify-between p-4 rounded-2xl bg-oat/80 border-2 border-terracotta">
+              <div class="flex items-center gap-3">
+                <div class="w-5 h-5 rounded-full border-2 border-terracotta flex items-center justify-center">
+                  <div class="w-2.5 h-2.5 rounded-full bg-terracotta"></div>
+                </div>
+                <div>
+                  <p class="text-sm font-bold text-espresso">كاش عند الاستلام</p>
+                  <p class="text-xs text-taupe">الدفع نقداً لمندوب الشحن عند استلام الطلب</p>
+                </div>
+              </div>
+              <svg class="w-6 h-6 text-terracotta shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="6" width="20" height="12" rx="2" />
+                <circle cx="12" cy="12" r="2" />
+                <path d="M6 12h.01M18 12h.01" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Submit Order CTA -->
+          <button
+            type="submit"
+            class="w-full py-4 rounded-2xl bg-espresso hover:bg-terracotta text-ivory font-bold text-base transition-colors duration-300 shadow-soft active:scale-[0.99]"
+          >
+            تأكيد الطلب
+          </button>
+        </form>
+
+        <!-- Checkout Order Summary -->
+        <div class="lg:col-span-5 bg-oat/75 rounded-3xl border border-oatBorder p-6 sm:p-7 space-y-5">
+          <h2 class="font-bold text-lg text-espresso pb-3 border-b border-oatBorder">ملخّص الطلب</h2>
+
+          <div id="checkout-summary-items" class="space-y-3.5 max-h-72 overflow-y-auto pl-1">
+            <!-- Populated via JS -->
+          </div>
+
+          <div class="pt-4 border-t border-oatBorder space-y-2.5 text-sm">
+            <div class="flex justify-between text-taupe">
+              <span>المجموع الفرعي</span>
+              <span id="checkout-subtotal" class="font-semibold text-espresso">0 جنيه</span>
+            </div>
+
+            <div id="checkout-discount-row" class="hidden flex justify-between text-sage font-bold">
+              <span>خصم القطعتين (10%)</span>
+              <span id="checkout-discount">- 0 جنيه</span>
+            </div>
+
+            <div class="p-3 rounded-xl bg-ivory border border-oatBorder text-xs text-taupe font-medium">
+              مصاريف الشحن بتتحدد مع تأكيد الطلب
+            </div>
+
+            <div class="flex justify-between items-center pt-3 border-t border-oatBorder text-base font-bold text-espresso">
+              <span>الإجمالي</span>
+              <span id="checkout-total" class="text-lg text-terracotta">0 جنيه</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ==================== VIEW 3: ORDER CONFIRMATION ==================== -->
+    <div id="view-confirmation" class="hidden max-w-2xl mx-auto px-4 sm:px-6 py-12 sm:py-16 fade-in-up">
+      <div class="bg-white/90 rounded-3xl border border-oatBorder p-6 sm:p-10 shadow-soft text-center space-y-6">
+        
+        <!-- Success Check SVG -->
+        <div class="w-16 h-16 rounded-full bg-sageTint text-sage mx-auto flex items-center justify-center border border-sage/30">
+          <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+        </div>
+
+        <div class="space-y-2">
+          <span class="inline-block px-4 py-1.5 rounded-full bg-oat border border-oatBorder text-xs font-bold text-espresso tracking-wider">
+            رقم الطلب: <span id="conf-order-id" dir="ltr">#LMS-0000</span>
+          </span>
+          <h1 class="font-bold text-2xl sm:text-3xl text-espresso">تم استلام طلبك</h1>
+          <p class="text-sm sm:text-base text-taupe max-w-md mx-auto leading-relaxed">
+            شكراً لطلبك من <span class="font-bold text-espresso">لمسة</span>. سنتواصل معكِ قريباً لتأكيد الطلب وتفاصيل الشحن.
+          </p>
+        </div>
+
+        <!-- Order Summary Details -->
+        <div class="text-right bg-ivory rounded-2xl border border-oatBorder p-5 sm:p-6 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-sm pb-4 border-b border-oatBorder">
+            <div>
+              <span class="text-xs text-taupe block">الاسم بالكامل</span>
+              <span id="conf-name" class="font-bold text-espresso">—</span>
+            </div>
+            <div>
+              <span class="text-xs text-taupe block">رقم التليفون</span>
+              <span id="conf-phone" dir="ltr" class="font-bold text-espresso">—</span>
+            </div>
+            <div>
+              <span class="text-xs text-taupe block">المحافظة</span>
+              <span id="conf-gov" class="font-bold text-espresso">—</span>
+            </div>
+            <div>
+              <span class="text-xs text-taupe block">طريقة الدفع</span>
+              <span class="font-bold text-espresso">كاش عند الاستلام</span>
+            </div>
+            <div class="sm:col-span-2">
+              <span class="text-xs text-taupe block">العنوان بالتفصيل</span>
+              <span id="conf-address" class="font-bold text-espresso">—</span>
+            </div>
+          </div>
+
+          <div class="space-y-2.5">
+            <p class="text-xs font-bold text-taupe">ملخّص المنتجات</p>
+            <div id="conf-items-list" class="space-y-2 text-sm">
+              <!-- Populated via JS -->
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-oatBorder space-y-1.5 text-sm">
+            <div class="flex justify-between text-taupe">
+              <span>المجموع الفرعي</span>
+              <span id="conf-subtotal" class="font-semibold text-espresso">0 جنيه</span>
+            </div>
+            <div id="conf-discount-row" class="hidden flex justify-between text-sage font-bold">
+              <span>خصم القطعتين (10%)</span>
+              <span id="conf-discount">- 0 جنيه</span>
+            </div>
+            <div class="text-xs text-taupe font-medium pt-1">
+              مصاريف الشحن بتتحدد مع تأكيد الطلب
+            </div>
+            <div class="flex justify-between items-center pt-2.5 border-t border-oatBorder font-bold text-base text-espresso">
+              <span>الإجمالي</span>
+              <span id="conf-total" class="text-terracotta text-lg">0 جنيه</span>
+            </div>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          onclick="navigateToStore()"
+          class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-espresso hover:bg-terracotta text-ivory font-semibold text-sm transition-colors"
+        >
+          العودة للمتجر
+        </button>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Minimal Brand Footer -->
+  <footer class="border-t border-oatBorder bg-oat/50 mt-auto">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-right">
+      <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
+        <span class="font-bold text-lg text-espresso">لمسة</span>
+        <span class="text-taupe">|</span>
+        <span class="text-xs sm:text-sm text-taupe">لبس كاجوال للبنات، قطن مصري • المنصورة، وبيشحن لكل مصر</span>
+      </div>
+      <p class="text-xs text-taupe">مصاريف الشحن بتتحدد مع تأكيد الطلب</p>
+    </div>
+  </footer>
+
+  <!-- ==================== 6. DEDICATED PRODUCT DETAIL VIEW OVERLAY ==================== -->
+  <div
+    id="product-detail-overlay"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-espresso/50 backdrop-blur-xs"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="detail-product-title"
+    onclick="if(event.target === this) closeProductDetail()"
+  >
+    <div class="bg-ivory w-full max-w-2xl rounded-3xl border border-oatBorder shadow-2xl overflow-hidden max-h-[92vh] flex flex-col fade-in-up">
+          <!-- Dynamic Brand Fabric-Swatch & Photo Preview Card -->
+          <div class="sm:col-span-5">
+            <div
+              id="detail-swatch-card"
+              class="aspect-[4/5] rounded-2xl border border-espresso/10 flex flex-col justify-between transition-colors duration-300 cotton-weave-bg relative overflow-hidden"
+            >
+              <!-- Real Product Image with automatic fallback -->
+              <img
+                id="detail-product-image"
+                src=""
+                alt=""
+                class="w-full h-full object-cover object-center transition-transform duration-500"
+                onerror="handleDetailImgError(this)"
+              />
+
+              <!-- Fallback Brand Fabric Swatch (Shown if image fails to load) -->
+              <div id="detail-fallback-content" class="hidden w-full h-full p-5 flex-col justify-between relative">
+                <!-- Decorative corner hairline frame -->
+                <div class="absolute inset-2.5 rounded-xl border border-current/15 pointer-events-none"></div>
+
+                <div class="flex items-center justify-between text-[11px] font-semibold opacity-75 relative z-10">
+                  <span>LAMSA</span>
+                  <span>قطن مصري</span>
+                </div>
+
+                <div class="my-auto text-center py-4 px-2 relative z-10">
+                  <p id="detail-swatch-title" class="font-bold text-xl leading-snug">اسم المنتج</p>
+                  <p id="detail-swatch-meta" class="text-xs mt-2 font-medium opacity-80"></p>
+                </div>
+
+                <div class="text-[11px] text-center opacity-70 pt-2 border-t border-current/10 relative z-10">
+                  لمسة • المنصورة
+                </div>
+              </div>
+
+              <!-- Subtle Color & Size Overlay Pill on top of Photo -->
+              <div
+                id="detail-photo-badge"
+                class="absolute bottom-3 right-3 left-3 bg-ivory/90 backdrop-blur-xs border border-oatBorder px-3 py-1.5 rounded-xl text-[11px] font-bold text-espresso flex items-center justify-between shadow-xs"
+              >
+                <span>قطن مصري 100%</span>
+                <span id="detail-photo-meta" class="text-terracotta"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product Info & Selectors -->
+          <div class="sm:col-span-7 space-y-5 text-right">
+            <div>
+              <h2 id="detail-product-title" class="font-bold text-2xl text-espresso">اسم المنتج</h2>
+              <p id="detail-product-price" class="font-bold text-xl text-terracotta mt-1">0 جنيه</p>
+            </div>
+
+            <p id="detail-product-desc" class="text-sm text-taupe leading-relaxed">
+              وصف المنتج
+            </p>
+
+            <!-- Size Selector (Shown ONLY if product has sizes) -->
+            <div id="detail-sizes-section" class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-espresso">المقاس</span>
+                <span id="detail-size-label" class="text-xs font-semibold text-taupe"></span>
+              </div>
+              <div id="detail-sizes-container" class="flex flex-wrap gap-2">
+                <!-- Size pills injected via JS -->
+              </div>
+            </div>
+
+            <!-- Color Selector (Shown ONLY if product has colors) -->
+            <div id="detail-colors-section" class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-espresso">اللون</span>
+                <span id="detail-color-label" class="text-xs font-semibold text-taupe"></span>
+              </div>
+              <div id="detail-colors-container" class="flex flex-wrap gap-2">
+                <!-- Color swatches injected via JS -->
+              </div>
+            </div>
+
+            <!-- Quantity Stepper -->
+            <div class="space-y-2">
+              <span class="block text-xs font-bold text-espresso">الكمية</span>
+              <div class="inline-flex items-center bg-oat rounded-xl border border-oatBorder p-1">
+                <button
+                  type="button"
+                  onclick="updateDetailQty(-1)"
+                  aria-label="تقليل الكمية"
+                  class="w-9 h-9 rounded-lg bg-ivory hover:bg-oatBorder/60 flex items-center justify-center text-espresso font-bold transition-colors"
+                >
+                  −
+                </button>
+                <span id="detail-qty-value" class="w-11 text-center font-bold text-sm text-espresso">1</span>
+                <button
+                  type="button"
+                  onclick="updateDetailQty(1)"
+                  aria-label="زيادة الكمية"
+                  class="w-9 h-9 rounded-lg bg-ivory hover:bg-oatBorder/60 flex items-center justify-center text-espresso font-bold transition-colors"
+                >
+                  +
+                </button>
+              </div>
+            </div>
+
+            <!-- Add to Cart CTA -->
+            <button
+              type="button"
+              onclick="confirmDetailAddToCart()"
+              class="w-full py-3.5 px-6 rounded-2xl bg-espresso hover:bg-terracotta text-ivory font-bold text-sm sm:text-base transition-colors duration-300 shadow-soft active:scale-[0.98] flex items-center justify-center gap-2"
+            >
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 7h12l1 12H5L6 7Z" />
+                <path d="M9 7V6a3 3 0 0 1 6 0v1" />
+              </svg>
+              <span>أضف للسلة</span>
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 7. SLIDE-OVER CART DRAWER ==================== -->
+  <div
+    id="cart-backdrop"
+    class="fixed inset-0 z-50 hidden bg-espresso/45 backdrop-blur-xs transition-opacity"
+    onclick="toggleCartDrawer(false)"
+  ></div>
+
+  <aside
+    id="cart-drawer"
+    aria-label="سلة التسوق"
+    class="fixed top-0 left-0 bottom-0 z-50 w-full max-w-md bg-ivory shadow-drawer border-r border-oatBorder flex flex-col transform -translate-x-full transition-transform duration-300 ease-out"
+  >
+    <!-- Drawer Header -->
+    <div class="px-5 py-4 border-b border-oatBorder flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <h2 class="font-bold text-xl text-espresso">سلة التسوق</h2>
+        <span id="drawer-items-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-oat border border-oatBorder text-taupe">0</span>
+      </div>
+      <button
+        type="button"
+        onclick="toggleCartDrawer(false)"
+        aria-label="إغلاق السلة"
+        class="w-9 h-9 rounded-xl bg-oat hover:bg-oatBorder flex items-center justify-center text-espresso transition-colors"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Live Promo Status Banner ("أي قطعتين عليهم خصم 10%") -->
+    <div id="cart-offer-banner" class="px-5 py-3 bg-oat border-b border-oatBorder text-xs font-medium text-espresso">
+      <!-- Updated dynamically -->
+    </div>
+
+    <!-- Cart Items List -->
+    <div id="cart-items-list" class="flex-1 overflow-y-auto p-5 space-y-4">
+      <!-- Populated via JS -->
+    </div>
+
+    <!-- Drawer Footer -->
+    <div id="cart-drawer-footer" class="hidden p-5 border-t border-oatBorder bg-oat/60 space-y-3">
+      <div class="space-y-1.5 text-sm">
+        <div class="flex justify-between text-taupe">
+          <span>المجموع الفرعي</span>
+          <span id="drawer-subtotal" class="font-semibold text-espresso">0 جنيه</span>
+        </div>
+
+        <div id="drawer-discount-row" class="hidden flex justify-between text-sage font-bold">
+          <span>خصم القطعتين (10%)</span>
+          <span id="drawer-discount">- 0 جنيه</span>
+        </div>
+
+        <p class="text-xs text-taupe font-medium pt-1">مصاريف الشحن بتتحدد مع تأكيد الطلب</p>
+
+        <div class="flex justify-between items-center pt-2 border-t border-oatBorder text-base font-bold text-espresso">
+          <span>الإجمالي</span>
+          <span id="drawer-total" class="text-lg text-terracotta">0 جنيه</span>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        onclick="goToCheckout()"
+        class="w-full py-3.5 rounded-2xl bg-espresso hover:bg-terracotta text-ivory font-bold text-sm sm:text-base transition-colors duration-300 shadow-soft active:scale-[0.99]"
+      >
+        إتمام الطلب
+      </button>
+    </div>
+  </aside>
+
+  <!-- Subtle Toast Message -->
+  <div
+    id="toast-box"
+    class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300"
+  >
+    <div class="bg-espresso text-ivory px-4 py-3 rounded-2xl shadow-lg flex items-center gap-2.5 text-sm font-medium border border-white/10">
+      <span class="w-2 h-2 rounded-full bg-terracotta"></span>
+      <span id="toast-text">تمت الإضافة للسلة</span>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    // Exact 5 Products ONLY (No extra products, prices, or reviews)
+    const PRODUCTS = [
+      {
+        id: 'oversized-tshirt',
+        name: 'تيشيرت قطن أوفر سايز',
+        price: 350,
+        category: 'تيشيرتات',
+        sizes: ['S', 'M', 'L', 'XL'],
+        colors: ['أبيض', 'أسود', 'بيج'],
+        image: 'https://images.riverisland.com/image/upload/t_ProductImagePortraitMedium/f_auto/q_auto/371587_main',
+        description: 'تيشيرت بقصّة أوفر سايز مريحة مصنوع من القطن المصري الناعم 100%، مناسب للجامعة والخروجات اليومية بلمسة هادية.',
+        defaultBg: '#EAE1D5',
+        defaultText: '#26201D',
+      },
+      {
+        id: 'winter-hoodie',
+        name: 'هودي شتوي',
+        price: 750,
+        category: 'هوديز',
+        sizes: ['M', 'L', 'XL'],
+        colors: ['رمادي', 'كحلي'],
+        image: 'https://i5.walmartimages.com/asr/d5d50b5b-9dd8-4c99-8539-d1d93263e8f4.9ce56f00aca5b5c80a487357c32408ca.jpeg?odnHeight=768&odnWidth=768&odnBg=FFFFFF',
+        description: 'هودي شتوي دافئ بخامة قطنية ثقيلة وملمس داخلي ناعم يمنحك الدفء والراحة في الأيام الباردة.',
+        defaultBg: '#D8DCDE',
+        defaultText: '#26201D',
+      },
+      {
+        id: 'wide-leg-pants',
+        name: 'بنطلون واسع (وايد ليج)',
+        price: 550,
+        category: 'بناطيل',
+        sizes: ['S', 'M', 'L'],
+        colors: [],
+        image: 'https://www.lapetiteetoile.com/cdn/shop/files/PALAVA-BEIGE-pantalon_P1.jpg?v=1772797643&width=1200',
+        description: 'بنطلون بقصّة وايد ليج انسيابية من القطن المصري المريح لحرية حركة كاملة طوال اليوم.',
+        defaultBg: '#E4DBD0',
+        defaultText: '#26201D',
+      },
+      {
+        id: 'cotton-home-set',
+        name: 'طقم بيتي قطن',
+        price: 600,
+        category: 'أطقم بيتي',
+        sizes: ['M', 'L'],
+        colors: [],
+        image: 'https://xcdn.next.co.uk/Common/Items/Default/Default/ItemImages/3_4Ratio/SearchINT/Lge/H44231.jpg?im=Resize,width=600',
+        description: 'طقم بيتي من القطن المصري الطبيعي اللطيف على البشرة لراحة مثالية في المنزل.',
+        defaultBg: '#E8DBD4',
+        defaultText: '#26201D',
+      },
+      {
+        id: 'canvas-tote-bag',
+        name: 'شنطة قماش (توت باج)',
+        price: 200,
+        category: 'إكسسوارات',
+        sizes: [],
+        colors: [],
+        image: 'https://images.pexels.com/photos/35685400/pexels-photo-35685400/free-photo-of-minimalist-canvas-and-leather-tote-bag-in-natural-light.jpeg?auto=compress&w=800&dpr=1',
+        description: 'شنطة قماش عملية ومتينة من القطن الطبيعي تناسب الجامعة والمشاوير اليومية.',
+        defaultBg: '#E0E5DC',
+        defaultText: '#26201D',
+      },
+    ];
+
+    // Image Fallback Handlers
+    function handleCardImgError(imgEl) {
+      imgEl.classList.add('hidden');
+      const fallbackEl = imgEl.nextElementSibling;
+      if (fallbackEl) {
+        fallbackEl.classList.remove('hidden');
+        fallbackEl.classList.add('flex');
+      }
+    }
+
+    function handleDetailImgError(imgEl) {
+      imgEl.classList.add('hidden');
+      const fallbackEl = document.getElementById('detail-fallback-content');
+      const photoBadge = document.getElementById('detail-photo-badge');
+      if (fallbackEl) {
+        fallbackEl.classList.remove('hidden');
+        fallbackEl.classList.add('flex');
+      }
+      if (photoBadge) {
+        photoBadge.classList.add('hidden');
+      }
+    }
+
+    function handleCartImgError(imgEl) {
+      imgEl.classList.add('hidden');
+      const fallbackEl = imgEl.nextElementSibling;
+      if (fallbackEl) {
+        fallbackEl.classList.remove('hidden');
+        fallbackEl.classList.add('flex');
+      }
+    }
+
+    // Fabric Color Swatch Tints (maintaining readable contrast)
+    const FABRIC_COLORS = {
+      'أبيض':  { swatchHex: '#FFFFFF', swatchBorder: '#D4CBC0', cardBg: '#F7F4EF', cardText: '#26201D' },
+      'أسود':  { swatchHex: '#26201D', swatchBorder: '#26201D', cardBg: '#2B2522', cardText: '#FAF7F2' },
+      'بيج':   { swatchHex: '#D8C7B2', swatchBorder: '#BFA98E', cardBg: '#E6D8C6', cardText: '#26201D' },
+      'رمادي': { swatchHex: '#9A9E9F', swatchBorder: '#7D8284', cardBg: '#D8DCDE', cardText: '#26201D' },
+      'كحلي':  { swatchHex: '#233142', swatchBorder: '#1A2533', cardBg: '#253447', cardText: '#FAF7F2' },
+    };
+
+    const CATEGORIES = ['الكل', 'تيشيرتات', 'هوديز', 'بناطيل', 'أطقم بيتي', 'إكسسوارات'];
+    const CART_STORAGE_KEY = 'lamsa_store_cart_v1';
+
+    let appState = {
+      selectedCategory: 'الكل',
+      selectedSize: 'all',
+      sortBy: 'default',
+      cart: [],
+      activeProduct: null,
+      detailSize: null,
+      detailColor: null,
+      detailQty: 1,
+    };
+
+    // Initialize App
+    function initApp() {
+      restoreCart();
+      renderCategoryPills();
+      renderProductGrid();
+      refreshCartUI();
+    }
+
+    // LocalStorage Persistence
+    function restoreCart() {
+      try {
+        const raw = localStorage.getItem(CART_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            appState.cart = parsed;
+          }
+        }
+      } catch (err) {
+        console.error('Error loading cart from localStorage:', err);
+        appState.cart = [];
+      }
+    }
+
+    function persistCart() {
+      try {
+        localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(appState.cart));
+      } catch (err) {
+        console.error('Error saving cart to localStorage:', err);
+      }
+    }
+
+    // Category & Filter Controls
+    function renderCategoryPills() {
+      const container = document.getElementById('category-pills');
+      container.innerHTML = CATEGORIES.map((cat) => {
+        const active = appState.selectedCategory === cat;
+        return `
+          <button
+            type="button"
+            onclick="selectCategory('${cat}')"
+            class="shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all ${
+              active
+                ? 'bg-espresso text-ivory'
+                : 'bg-oat text-taupe hover:bg-oatBorder/70 hover:text-espresso border border-oatBorder'
+            }"
+          >
+            ${cat}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCategory(cat) {
+      appState.selectedCategory = cat;
+      renderCategoryPills();
+      renderProductGrid();
+    }
+
+    function jumpToCategory(cat) {
+      navigateToStore();
+      selectCategory(cat);
+      const catalogEl = document.getElementById('catalog');
+      if (catalogEl) {
+        catalogEl.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    function applyFilters() {
+      appState.selectedSize = document.getElementById('filter-size').value;
+      appState.sortBy = document.getElementById('filter-sort').value;
+      renderProductGrid();
+    }
+
+    function resetAllFilters() {
+      appState.selectedCategory = 'الكل';
+      appState.selectedSize = 'all';
+      appState.sortBy = 'default';
+      document.getElementById('filter-size').value = 'all';
+      document.getElementById('filter-sort').value = 'default';
+      renderCategoryPills();
+      renderProductGrid();
+    }
+
+    // Render Product Grid
+    function renderProductGrid() {
+      let list = [...PRODUCTS];
+
+      if (appState.selectedCategory !== 'الكل') {
+        list = list.filter((p) => p.category === appState.selectedCategory);
+      }
+
+      if (appState.selectedSize !== 'all') {
+        list = list.filter((p) => p.sizes.includes(appState.selectedSize));
+      }
+
+      if (appState.sortBy === 'price-asc') {
+        list.sort((a, b) => a.price - b.price);
+      } else if (appState.sortBy === 'price-desc') {
+        list.sort((a, b) => b.price - a.price);
+      }
+
+      const grid = document.getElementById('product-grid');
+      const emptyBox = document.getElementById('empty-filter-box');
+      const countEl = document.getElementById('catalog-count');
+
+      countEl.textContent = `عرض ${list.length} ${list.length === 1 ? 'منتج' : 'منتجات'}`;
+
+      if (list.length === 0) {
+        grid.innerHTML = '';
+        emptyBox.classList.remove('hidden');
+        return;
+      }
+
+      emptyBox.classList.add('hidden');
+
+      grid.innerHTML = list.map((product) => {
+        const sizeSummary = product.sizes.length > 0 ? product.sizes.join(' / ') : 'قطعة واحدة';
+        const colorPreview = product.colors.length > 0
+          ? `<div class="flex items-center gap-1.5" aria-label="الألوان المتاحة">
+              ${product.colors.map((c) => {
+                const fc = FABRIC_COLORS[c] || { swatchHex: '#DDD', swatchBorder: '#BBB' };
+                return `<span title="${c}" class="w-3.5 h-3.5 rounded-full border" style="background-color:${fc.swatchHex}; border-color:${fc.swatchBorder};"></span>`;
+              }).join('')}
+            </div>`
+          : `<span class="text-[11px] text-taupe font-medium">قطن مصري</span>`;
+
+        return `
+          <article class="group bg-white/80 rounded-3xl border border-oatBorder p-3.5 sm:p-4 shadow-card hover:shadow-soft transition-all duration-300 flex flex-col justify-between">
+            <!-- Product Image with Automatic Brand Fabric Swatch Fallback -->
+            <div onclick="openProductDetail('${product.id}')" class="cursor-pointer">
+              <div
+                class="aspect-square rounded-2xl cotton-weave-bg border border-espresso/10 relative overflow-hidden"
+                style="background-color: ${product.defaultBg}; color: ${product.defaultText};"
+              >
+                <!-- Real Product Image -->
+                <img
+                  src="${product.image}"
+                  alt="${product.name}"
+                  loading="lazy"
+                  onerror="handleCardImgError(this)"
+                  class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                />
+
+                <!-- Styled Brand Fabric Swatch Fallback -->
+                <div class="hidden w-full h-full p-5 flex-col justify-between relative">
+                  <div class="absolute inset-2.5 rounded-xl border border-current/15 pointer-events-none"></div>
+
+                  <div class="flex items-center justify-between text-[11px] font-semibold opacity-75 relative z-10">
+                    <span>LAMSA</span>
+                    <span>${product.category}</span>
+                  </div>
+
+                  <div class="my-auto text-center px-3 py-4 relative z-10">
+                    <h3 class="font-bold text-xl sm:text-2xl leading-snug tracking-tight">
+                      ${product.name}
+                    </h3>
+                    <span class="inline-block mt-2.5 text-[11px] px-3 py-0.5 rounded-full bg-ivory/60 font-semibold">
+                      قطن مصري
+                    </span>
+                  </div>
+
+                  <div class="flex items-center justify-between text-[11px] font-medium opacity-75 pt-2 border-t border-current/10 relative z-10">
+                    <span>${sizeSummary}</span>
+                    <span>عرض التفاصيل</span>
+                  </div>
+                </div>
+
+                <!-- Category Pill Overlay -->
+                <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-ivory/90 backdrop-blur-xs border border-oatBorder text-[11px] font-bold text-espresso shadow-xs">
+                  ${product.category}
+                </span>
+              </div>
+
+              <!-- Title, Price & Options Preview -->
+              <div class="pt-4 px-1 space-y-2">
+                <div class="flex items-start justify-between gap-2">
+                  <h3 class="font-bold text-base sm:text-lg text-espresso group-hover:text-terracotta transition-colors">
+                    ${product.name}
+                  </h3>
+                  <span class="font-bold text-base sm:text-lg text-terracotta shrink-0">
+                    ${product.price} جنيه
+                  </span>
+                </div>
+
+                <div class="flex items-center justify-between pt-0.5">
+                  <span class="text-xs text-taupe">${product.sizes.length ? 'المقاسات: ' + sizeSummary : 'متاح للطلب'}</span>
+                  ${colorPreview}
+                </div>
+              </div>
+            </div>
+
+            <!-- Add to Cart Button -->
+            <div class="pt-4 px-1">
+              <button
+                type="button"
+                onclick="handleCardAddClick('${product.id}')"
+                class="w-full py-3 px-4 rounded-2xl bg-oat hover:bg-espresso text-espresso hover:text-ivory border border-oatBorder hover:border-espresso font-semibold text-sm transition-colors duration-200 flex items-center justify-center gap-2 active:scale-[0.98]"
+              >
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+                <span>أضف للسلة</span>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // Product Detail View Logic
+    function openProductDetail(productId) {
+      const product = PRODUCTS.find((p) => p.id === productId);
+      if (!product) return;
+
+      appState.activeProduct = product;
+      appState.detailSize = product.sizes.length > 0 ? product.sizes[0] : null;
+      appState.detailColor = product.colors.length > 0 ? product.colors[0] : null;
+      appState.detailQty = 1;
+
+      document.getElementById('detail-category-badge').textContent = product.category;
+      document.getElementById('detail-product-title').textContent = product.name;
+      document.getElementById('detail-product-price').textContent = `${product.price} جنيه`;
+      document.getElementById('detail-product-desc').textContent = product.description;
+      document.getElementById('detail-swatch-title').textContent = product.name;
+      document.getElementById('detail-qty-value').textContent = '1';
+
+      // Reset & load product image with fallback readiness
+      const detailImg = document.getElementById('detail-product-image');
+      const fallbackEl = document.getElementById('detail-fallback-content');
+      const photoBadge = document.getElementById('detail-photo-badge');
+
+      fallbackEl.classList.add('hidden');
+      fallbackEl.classList.remove('flex');
+      photoBadge.classList.remove('hidden');
+      detailImg.classList.remove('hidden');
+      detailImg.alt = product.name;
+      detailImg.src = product.image;
+
+      renderDetailSelectors();
+      updateDetailSwatchCard();
+    }
+
+    function chooseDetailColor(color) {
+      appState.detailColor = color;
+      renderDetailSelectors();
+      updateDetailSwatchCard();
+    }
+
+    function updateDetailSwatchCard() {
+      const card = document.getElementById('detail-swatch-card');
+      const metaEl = document.getElementById('detail-swatch-meta');
+      const photoMetaEl = document.getElementById('detail-photo-meta');
+      const product = appState.activeProduct;
+
+      let bg = product.defaultBg;
+      let text = product.defaultText;
+
+      if (appState.detailColor && FABRIC_COLORS[appState.detailColor]) {
+        bg = FABRIC_COLORS[appState.detailColor].cardBg;
+        text = FABRIC_COLORS[appState.detailColor].cardText;
+      }
+
+      card.style.backgroundColor = bg;
+      card.style.color = text;
+
+      const tags = [];
+      if (appState.detailSize) tags.push(`المقاس: ${appState.detailSize}`);
+      if (appState.detailColor) tags.push(`اللون: ${appState.detailColor}`);
+      const joinedTags = tags.join(' • ');
+      metaEl.textContent = joinedTags;
+      if (photoMetaEl) {
+        photoMetaEl.textContent = joinedTags || product.category;
+      }
+    }
+
+    function updateDetailQty(delta) {
+      const next = appState.detailQty + delta;
+      if (next >= 1 && next <= 20) {
+        appState.detailQty = next;
+        document.getElementById('detail-qty-value').textContent = String(next);
+      }
+    }
+
+    function confirmDetailAddToCart() {
+      if (!appState.activeProduct) return;
+      addToCart(appState.activeProduct, appState.detailSize, appState.detailColor, appState.detailQty);
+      closeProductDetail();
+      toggleCartDrawer(true);
+    }
+
+    // Cart Management
+    function handleCardAddClick(productId) {
+      const product = PRODUCTS.find((p) => p.id === productId);
+      if (!product) return;
+
+      const defaultSize = product.sizes.length > 0 ? product.sizes[0] : null;
+      const defaultColor = product.colors.length > 0 ? product.colors[0] : null;
+
+      addToCart(product, defaultSize, defaultColor, 1);
+      showToast(`تمت إضافة "${product.name}" للسلة`);
+    }
+
+    function addToCart(product, size, color, qty) {
+      const itemKey = `${product.id}__${size || 'nosize'}__${color || 'nocolor'}`;
+      const existingItem = appState.cart.find((item) => item.key === itemKey);
+
+      let cardBg = product.defaultBg;
+      let cardText = product.defaultText;
+      if (color && FABRIC_COLORS[color]) {
+        cardBg = FABRIC_COLORS[color].cardBg;
+        cardText = FABRIC_COLORS[color].cardText;
+      }
+
+      if (existingItem) {
+        existingItem.qty += qty;
+      } else {
+        appState.cart.push({
+          key: itemKey,
+          productId: product.id,
+          name: product.name,
+          price: product.price,
+          image: product.image,
+          size,
+          color,
+          qty,
+          cardBg,
+          cardText,
+        });
+      }
+
+      persistCart();
+      refreshCartUI();
+    }
+
+    function changeCartQty(key, delta) {
+      const index = appState.cart.findIndex((item) => item.key === key);
+      if (index === -1) return;
+
+      const updatedQty = appState.cart[index].qty + delta;
+      if (updatedQty <= 0) {
+        appState.cart.splice(index, 1);
+      } else {
+        appState.cart[index].qty = updatedQty;
+      }
+
+      persistCart();
+      refreshCartUI();
+    }
+
+    function removeFromCart(key) {
+      appState.cart = appState.cart.filter((item) => item.key !== key);
+      persistCart();
+      refreshCartUI();
+    }
+
+    function getCartSummary() {
+      const totalCount = appState.cart.reduce((sum, item) => sum + item.qty, 0);
+      const subtotal = appState.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      // Promo Rule: "أي قطعتين عليهم خصم 10%" (Automatically apply 10% discount when total quantity >= 2)
+      const discountEligible = totalCount >= 2;
+      const discountAmount = discountEligible ? Math.round(subtotal * 0.10) : 0;
+      const finalTotal = subtotal - discountAmount;
+
+      return { totalCount, subtotal, discountEligible, discountAmount, finalTotal };
+    }
+
+    function refreshCartUI() {
+      const { totalCount, subtotal, discountEligible, discountAmount, finalTotal } = getCartSummary();
+
+      document.getElementById('header-cart-badge').textContent = String(totalCount);
+      document.getElementById('drawer-items-badge').textContent = String(totalCount);
+
+      // Update live offer banner
+      const offerBanner = document.getElementById('cart-offer-banner');
+      if (totalCount === 0) {
+        offerBanner.innerHTML = `أضيفي أي قطعتين للسلة للحصول على <span class="text-terracotta font-bold">خصم 10%</span> تلقائياً.`;
+      } else if (totalCount === 1) {
+        offerBanner.innerHTML = `متبقي قطعة واحدة للحصول على <span class="text-terracotta font-bold">خصم 10%</span> على طلبك!`;
+      } else {
+        offerBanner.innerHTML = `<span class="text-sage font-bold">تم تفعيل العرض:</span> حصلتِ على خصم 10% (أي قطعتين عليهم خصم 10%).`;
+      }
+
+      const listContainer = document.getElementById('cart-items-list');
+      const footerEl = document.getElementById('cart-drawer-footer');
+
+      if (appState.cart.length === 0) {
+        footerEl.classList.add('hidden');
+        listContainer.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12 px-4 space-y-4">
+            <div class="w-16 h-16 rounded-2xl bg-oat border border-oatBorder flex items-center justify-center text-taupe">
+              <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 7h12l1 12H5L6 7Z" />
+                <path d="M9 7V6a3 3 0 0 1 6 0v1" />
+              </svg>
+            </div>
+            <div>
+              <p class="font-bold text-lg text-espresso">سلة التسوق فارغة</p>
+              <p class="text-sm text-taupe mt-1">استكشفي تشكيلة لمسة من القطن المصري وأضيفي قطعك المفضلة.</p>
+            </div>
+            <button
+              type="button"
+              onclick="toggleCartDrawer(false)"
+              class="px-6 py-2.5 rounded-xl bg-espresso text-ivory text-sm font-semibold hover:bg-terracotta transition-colors"
+            >
+              تسوّق دلوقتي
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      footerEl.classList.remove('hidden');
+
+      listContainer.innerHTML = appState.cart.map((item) => {
+        const optionParts = [];
+        if (item.size) optionParts.push(`المقاس: ${item.size}`);
+        if (item.color) optionParts.push(`اللون: ${item.color}`);
+        const productRef = PRODUCTS.find((p) => p.id === item.productId);
+        const imgSrc = item.image || (productRef ? productRef.image : '');
+
+        return `
+          <div class="flex gap-3.5 p-3.5 rounded-2xl bg-white/85 border border-oatBorder">
+            <!-- Product Thumbnail with Fallback -->
+            <div
+              class="w-20 h-24 rounded-xl shrink-0 overflow-hidden cotton-weave-bg border border-espresso/10 relative"
+              style="background-color: ${item.cardBg}; color: ${item.cardText};"
+            >
+              <img
+                src="${imgSrc}"
+                alt="${item.name}"
+                onerror="handleCartImgError(this)"
+                class="w-full h-full object-cover object-center"
+              />
+              <div class="hidden w-full h-full p-2 flex-col justify-between text-center">
+                <span class="text-[8px] font-semibold opacity-70">LAMSA</span>
+                <span class="font-bold text-[11px] leading-tight line-clamp-2">${item.name}</span>
+                <span class="text-[8px] opacity-70">قطن مصري</span>
+              </div>
+            </div>
+
+            <!-- Details & Controls -->
+            <div class="flex-1 flex flex-col justify-between">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h3 class="font-bold text-sm text-espresso leading-snug">${item.name}</h3>
+                  ${optionParts.length ? `<p class="text-xs text-taupe mt-0.5">${optionParts.join(' • ')}</p>` : ''}
+                </div>
+                <button
+                  type="button"
+                  onclick="removeFromCart('${item.key}')"
+                  aria-label="حذف المنتج من السلة"
+                  class="text-taupe hover:text-terracotta p-1 transition-colors"
+                >
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="3 6 5 6 21 6" />
+                    <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+                    <path d="M10 11v6M14 11v6" />
+                  </svg>
+                </button>
+              </div>
+
+              <div class="flex items-center justify-between pt-2">
+                <div class="inline-flex items-center bg-oat rounded-lg border border-oatBorder">
+                  <button
+                    type="button"
+                    onclick="changeCartQty('${item.key}', -1)"
+                    aria-label="تقليل الكمية"
+                    class="w-7 h-7 flex items-center justify-center text-espresso font-bold hover:bg-oatBorder/70 rounded-r-lg transition-colors"
+                  >
+                    −
+                  </button>
+                  <span class="w-7 text-center text-xs font-bold text-espresso">${item.qty}</span>
+                  <button
+                    type="button"
+                    onclick="changeCartQty('${item.key}', 1)"
+                    aria-label="زيادة الكمية"
+                    class="w-7 h-7 flex items-center justify-center text-espresso font-bold hover:bg-oatBorder/70 rounded-l-lg transition-colors"
+                  >
+                    +
+                  </button>
+                </div>
+
+                <span class="font-bold text-sm text-espresso">${item.price * item.qty} جنيه</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('drawer-subtotal').textContent = `${subtotal} جنيه`;
+      const discountRow = document.getElementById('drawer-discount-row');
+      if (discountEligible) {
+        discountRow.classList.remove('hidden');
+        document.getElementById('drawer-discount').textContent = `- ${discountAmount} جنيه`;
+      } else {
+        discountRow.classList.add('hidden');
+      }
+      document.getElementById('drawer-total').textContent = `${finalTotal} جنيه`;
+    }
+
+    function toggleCartDrawer(open) {
+      const backdrop = document.getElementById('cart-backdrop');
+      const drawer = document.getElementById('cart-drawer');
+
+      if (open) {
+        backdrop.classList.remove('hidden');
+        requestAnimationFrame(() => {
+          drawer.classList.remove('-translate-x-full');
+        });
+        document.body.style.overflow = 'hidden';
+      } else {
+        drawer.classList.add('-translate-x-full');
+        setTimeout(() => {
+          backdrop.classList.add('hidden');
+        }, 280);
+        document.body.style.overflow = '';
+      }
+    }
+
+    // View Navigation & Checkout
+    function switchView(targetId) {
+      ['view-store', 'view-checkout', 'view-confirmation'].forEach((id) => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      document.getElementById(targetId).classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function navigateToStore() {
+      switchView('view-store');
+    }
+
+    function goToCheckout() {
+      if (appState.cart.length === 0) return;
+      toggleCartDrawer(false);
+      renderCheckoutSummary();
+      switchView('view-checkout');
+    }
+
+    function renderCheckoutSummary() {
+      const { subtotal, discountEligible, discountAmount, finalTotal } = getCartSummary();
+      const container = document.getElementById('checkout-summary-items');
+
+      container.innerHTML = appState.cart.map((item) => {
+        const meta = [];
+        if (item.size) meta.push(item.size);
+        if (item.color) meta.push(item.color);
+        return `
+          <div class="flex items-center justify-between gap-3 text-sm">
+            <div>
+              <p class="font-bold text-espresso">${item.name} <span class="text-taupe font-normal">× ${item.qty}</span></p>
+              ${meta.length ? `<p class="text-xs text-taupe">${meta.join(' • ')}</p>` : ''}
+            </div>
+            <span class="font-bold text-espresso shrink-0">${item.price * item.qty} جنيه</span>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('checkout-subtotal').textContent = `${subtotal} جنيه`;
+      const discountRow = document.getElementById('checkout-discount-row');
+      if (discountEligible) {
+        discountRow.classList.remove('hidden');
+        document.getElementById('checkout-discount').textContent = `- ${discountAmount} جنيه`;
+      } else {
+        discountRow.classList.add('hidden');
+      }
+      document.getElementById('checkout-total').textContent = `${finalTotal} جنيه`;
+    }
+
+    function submitOrder(event) {
+      event.preventDefault();
+
+      const name = document.getElementById('input-name').value.trim();
+      const phone = document.getElementById('input-phone').value.trim().replace(/\s+/g, '');
+      const gov = document.getElementById('input-gov').value.trim();
+      const address = document.getElementById('input-address').value.trim();
+
+      let isValid = true;
+
+      if (name.length < 3) {
+        document.getElementById('error-name').classList.remove('hidden');
+        isValid = false;
+      } else {
+        document.getElementById('error-name').classList.add('hidden');
+      }
+
+      if (!/^01[0125][0-9]{8}$/.test(phone)) {
+        document.getElementById('error-phone').classList.remove('hidden');
+        isValid = false;
+      } else {
+        document.getElementById('error-phone').classList.add('hidden');
+      }
+
+      if (!gov) {
+        document.getElementById('error-gov').classList.remove('hidden');
+        isValid = false;
+      } else {
+        document.getElementById('error-gov').classList.add('hidden');
+      }
+
+      if (address.length < 6) {
+        document.getElementById('error-address').classList.remove('hidden');
+        isValid = false;
+      } else {
+        document.getElementById('error-address').classList.add('hidden');
+      }
+
+      if (!isValid) return;
+
+      const { subtotal, discountEligible, discountAmount, finalTotal } = getCartSummary();
+      const orderNum = Math.floor(1000 + Math.random() * 9000);
+
+      document.getElementById('conf-order-id').textContent = `#LMS-${orderNum}`;
+      document.getElementById('conf-name').textContent = name;
+      document.getElementById('conf-phone').textContent = phone;
+      document.getElementById('conf-gov').textContent = gov;
+      document.getElementById('conf-address').textContent = address;
+
+      document.getElementById('conf-items-list').innerHTML = appState.cart.map((item) => {
+        const meta = [];
+        if (item.size) meta.push(item.size);
+        if (item.color) meta.push(item.color);
+        return `
+          <div class="flex justify-between items-center text-espresso">
+            <span>${item.name} ${meta.length ? `(${meta.join(' - ')})` : ''} × ${item.qty}</span>
+            <span class="font-bold">${item.price * item.qty} جنيه</span>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('conf-subtotal').textContent = `${subtotal} جنيه`;
+      const confDiscountRow = document.getElementById('conf-discount-row');
+      if (discountEligible) {
+        confDiscountRow.classList.remove('hidden');
+        document.getElementById('conf-discount').textContent = `- ${discountAmount} جنيه`;
+      } else {
+        confDiscountRow.classList.add('hidden');
+      }
+      document.getElementById('conf-total').textContent = `${finalTotal} جنيه`;
+
+      // Clear cart after order completion
+      appState.cart = [];
+      persistCart();
+      refreshCartUI();
+      document.getElementById('checkout-form').reset();
+
+      switchView('view-confirmation');
+    }
+
+    // Toast Feedback
+    let toastTimeout = null;
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      document.getElementById('toast-text').textContent = msg;
+      box.classList.remove('opacity-0', 'translate-y-3');
+
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        box.classList.add('opacity-0', 'translate-y-3');
+      }, 2400);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeProductDetail();
+        toggleCartDrawer(false);
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
