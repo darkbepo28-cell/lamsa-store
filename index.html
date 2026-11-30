@@ -1362,6 +1362,11 @@
         sizes: ["S", "M", "L", "XL"],
         colors: ["أبيض", "أسود", "بيج"],
         image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80",
+        colorImages: {
+          "أبيض": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80",
+          "أسود": "https://images.unsplash.com/photo-1503341504253-dff4815485f1?auto=format&fit=crop&w=800&q=80",
+          "بيج":   "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=800&q=80"
+        },
         description: "تيشيرت بقصّة أوفر سايز مريحة مصنوع من القطن المصري الناعم، مناسب للجامعة والخروجات اليومية طوال السنة."
       },
       {
@@ -1372,6 +1377,10 @@
         sizes: ["M", "L", "XL"],
         colors: ["رمادي", "كحلي"],
         image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=800&q=80",
+        colorImages: {
+          "رمادي": "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=800&q=80",
+          "كحلي":  "https://images.unsplash.com/photo-1578768079052-aa76e52ff62e?auto=format&fit=crop&w=800&q=80"
+        },
         description: "هودي شتوي دافئ بخامة قطنية تقيلة وملمس ناعم من الداخل، بقصّة عصرية واسعة تناسب أجواء الشتاء."
       },
       {
@@ -1416,6 +1425,13 @@
         cardSelectedColors[p.id] = p.colors[0];
       }
     });
+
+    function getProductImage(product, colorName) {
+      if (colorName && product.colorImages && product.colorImages[colorName]) {
+        return product.colorImages[colorName];
+      }
+      return product.image;
+    }
 
     function saveCart() {
       localStorage.setItem("lamsa_cart_v1", JSON.stringify(cart));
@@ -1482,6 +1498,7 @@
 
       grid.innerHTML = list.map(product => {
         const selectedColor = cardSelectedColors[product.id] || null;
+        const activeImg = getProductImage(product, selectedColor);
         const tileStyle = getTileStyle(selectedColor);
         const dotColor = selectedColor && COLOR_STYLES[selectedColor] ? COLOR_STYLES[selectedColor].dot : "#EBE2D5";
 
@@ -1514,7 +1531,8 @@
             <div class="product-media" onclick="openProductModal('${product.id}')">
               <span class="tile-badge">${product.category}</span>
               ${colorPillHtml}
-              <img src="${product.image}" alt="${product.name}" loading="lazy"
+              <img src="${activeImg}" alt="${product.name}${selectedColor ? " - " + selectedColor : ""}" loading="lazy"
+                   onload="this.parentElement.classList.remove('img-failed')"
                    onerror="this.parentElement.classList.add('img-failed')" />
               <div class="product-fallback" style="background-color:${tileStyle.bg}; color:${tileStyle.text};">
                 <span class="tile-brand">LAMSA</span>
@@ -1594,6 +1612,7 @@
       const product = PRODUCTS.find(p => p.id === modalState.productId);
       if (!product) return;
 
+      const activeImg = getProductImage(product, modalState.color);
       const tileStyle = getTileStyle(modalState.color);
       const dotColor = modalState.color && COLOR_STYLES[modalState.color] ? COLOR_STYLES[modalState.color].dot : "#EBE2D5";
 
@@ -1636,7 +1655,8 @@
         <div class="modal-grid">
           <div class="modal-visual">
             ${modalColorBadge}
-            <img src="${product.image}" alt="${product.name}"
+            <img src="${activeImg}" alt="${product.name}${modalState.color ? " - " + modalState.color : ""}"
+                 onload="this.parentElement.classList.remove('img-failed')"
                  onerror="this.parentElement.classList.add('img-failed')" />
             <div class="product-fallback" style="background-color:${tileStyle.bg}; color:${tileStyle.text};">
               <span class="tile-brand">LAMSA EGYPT</span>
@@ -1678,18 +1698,20 @@
       const product = PRODUCTS.find(p => p.id === productId);
       if (!product) return;
 
+      const selectedImg = getProductImage(product, color);
       const key = `${productId}__${size || ""}__${color || ""}`;
       const existing = cart.find(item => item.key === key);
 
       if (existing) {
         existing.qty += qty;
+        existing.image = selectedImg;
       } else {
         cart.push({
           key,
           productId: product.id,
           name: product.name,
           price: product.price,
-          image: product.image,
+          image: selectedImg,
           size: size || null,
           color: color || null,
           qty
